@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cavaco no tablet</title>
+  <link rel="icon" href="./icones/icone.svg" type="image/svg+xml">
+  <style>
+    /* O app dentro de uma tela de 800 × 1280 (Xiaomi Pad 6 em pé), ampliada ou reduzida por igual:
+       o que cabe em cada linha aqui é o que cabe lá, seja qual for o tamanho do monitor. */
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0b09; }
+    #moldura { position: absolute; inset: 0; display: grid; place-items: center; }
+    #tela { flex: none; overflow: hidden; border-radius: 14px; box-shadow: 0 0 0 10px #2b2620; }
+    iframe { display: block; border: 0; width: 800px; height: 1280px; transform-origin: 0 0; background: #17140f; }
+    nav { position: absolute; top: 16px; left: 16px; display: flex; flex-direction: column; gap: 8px; max-width: 170px; font: 15px/1.4 system-ui, "Segoe UI", sans-serif; color: #a9a093; }
+    button { font: inherit; color: #ede7db; background: #211c16; border: 1px solid #332c24; border-radius: 10px; min-height: 40px; padding: 0 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="moldura"><div id="tela"><iframe src="./index.html" title="Cavaco no tamanho do tablet" allow="fullscreen; screen-wake-lock"></iframe></div></div>
+  <nav>
+    <button id="cheia" type="button">Tela cheia</button>
+    <button id="sair" type="button">Sair do modo tablet</button>
+  </nav>
+  <script>
+    const L = 800, A = 1280, FOLGA = 12;
+    const tela = document.getElementById("tela"), app = document.querySelector("iframe");
+    function ajustar() {
+      const e = Math.min((innerWidth - 2 * FOLGA) / L, (innerHeight - 2 * FOLGA) / A);
+      app.style.transform = `scale(${e})`;
+      tela.style.width = `${L * e}px`;
+      tela.style.height = `${A * e}px`;
+    }
+    addEventListener("resize", ajustar);
+    ajustar();
+    app.addEventListener("load", () => app.contentWindow.focus());   // as setas do teclado já viram página
+    document.getElementById("cheia").onclick = () => {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+      app.contentWindow.focus();
+    };
+    document.getElementById("sair").onclick = () => location.replace("./index.html");
+  </script>
+</body>
+</html>
